@@ -1,85 +1,111 @@
 .card {
-  display: flex;
   box-sizing: border-box;
-  flex-direction: column;
   width: $card-width;
-  padding: 32px 16px 16px;
-  border: 1px solid $color-border;
-  border-radius: 5px;
-  font-family: $font-main;
-  color: $color-text;
+  padding: 32px $card-spacing $card-spacing;
 
-  &__image {
+  border: 1px solid $color-border;
+  border-radius: $border-radius;
+  background-color: $color-white;
+
+  transition: transform $transition-duration;
+
+  &__img {
     display: block;
     width: 160px;
     height: 134px;
-    margin: 0 auto 40px;
+    margin: 0 auto $logo-size;
+
+    object-fit: contain;
   }
 
   &__title {
     margin: 0 0 4px;
+
     font-size: 12px;
     font-weight: 500;
     line-height: 18px;
+    color: $main-accent;
+
+    transition: color $transition-duration;
   }
 
   &__code {
-    margin: 0 0 16px;
+    margin: 0 0 $card-spacing;
+
     font-size: 10px;
     line-height: 14px;
-    color: $color-muted;
+    color: $color-code;
   }
 
   &__rating {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 16px;
-    margin-bottom: 24px;
+    margin: 0 0 24px;
   }
 
   &__reviews {
     font-size: 10px;
-    font-weight: 500;
+    color: $main-accent;
   }
 
-  &__price {
+  &__price-wrapper {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    height: 18px;
-    margin-bottom: 16px;
+    justify-content: space-between;
+    margin: 0 0 $card-spacing;
+
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 18px;
+    color: $color-text;
   }
 
   &__price-label {
     font-size: 12px;
-    color: $color-muted;
-  }
-
-  &__price-value {
-    font-size: 16px;
-    font-weight: 700;
+    font-weight: 400;
+    line-height: 18px;
+    color: $color-code;
   }
 
   &__buy {
     box-sizing: border-box;
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     height: 40px;
+
     border: 1px solid $color-accent;
-    border-radius: 5px;
+    border-radius: $border-radius;
     background-color: $color-accent;
-    color: $color-white;
+
     font-size: 14px;
     font-weight: 700;
-    line-height: 38px;
-    text-align: center;
-    text-transform: uppercase;
+    line-height: 16px;
+    color: $color-white;
     text-decoration: none;
-    transition: $transition;
+    text-transform: uppercase;
+
+    transition:
+      color $transition-duration,
+      background-color $transition-duration;
 
     &:hover {
-      background-color: $color-white;
       color: $color-accent;
+      background-color: $color-white;
+    }
+  }
+
+  /* Блок &:hover переміщено в самий кінець.
+     Це вирішує помилку no-descending-specificity (рядок 31),
+     бо селектор &__title тепер йде раніше, ніж .card:hover .card__title */
+  &:hover {
+    position: relative;
+    z-index: 1;
+    transform: scale($card-hover-scale);
+
+    .card__title {
+      color: $color-title-hover;
     }
   }
 }
