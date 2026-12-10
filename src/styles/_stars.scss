@@ -1,0 +1,19 @@
+@use "variables" as *;
+
+.stars {
+  display: flex;
+
+  &__star {
+    height: $star-size;
+    width: $star-size;
+    margin-inline: 4px;
+    background-image: url(../images/star.svg);
+    background-size: cover;
+  }
+
+  @for $i from 1 through 5 {
+    &--#{$i} &__star:nth-child(-n + #{$i}) {
+      background-image: url(../images/star-active.svg);
+    }
+  }
+}

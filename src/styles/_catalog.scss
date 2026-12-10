@@ -1,0 +1,22 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.catalog {
+  display: grid;
+  grid-template-columns: $card-width;
+  grid-template-rows: repeat(2, 408px);
+  gap: 46px 48px;
+  padding: 50px 40px;
+
+  @include on-tablet {
+    grid-template-columns: repeat(2, $card-width);
+  }
+
+  @include on-desktop {
+    grid-template-columns: repeat(3, $card-width);
+  }
+
+  @include on-tv {
+    grid-template-columns: repeat(4, $card-width);
+  }
+}
