@@ -1,0 +1,114 @@
+.card {
+  width: $card-width;
+  padding: 32px 16px 16px;
+  border: 1px solid $color-border;
+  border-radius: 5px;
+  transition-duration: $transition-duration;
+
+  &__title {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    color: $color-dark-blue;
+    margin-bottom: 4px;
+    transition-duration: $transition-duration;
+  }
+
+  &:hover {
+    transform: scale(1.2);
+  }
+
+  &:hover &__title {
+    color: $title-hover-color;
+  }
+
+  &__image {
+    display: block;
+    width: 160px;
+    height: 134px;
+    margin: 0 auto 40px;
+  }
+
+  &__code {
+    font-size: 10px;
+    font-weight: 400;
+    color: $color-gray;
+    line-height: 14px;
+    margin-bottom: 16px;
+  }
+
+  &__rating {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  &__reviews {
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 14px;
+    color: $color-dark-blue;
+  }
+
+  &__price {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+
+    &-label {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 18px;
+      color: $color-gray;
+    }
+
+    &-value {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 18px;
+      color: $color-dark-blue;
+    }
+  }
+
+  &__button {
+    display: block;
+    width: 166px;
+    height: 40px;
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 700;
+    color: $color-white;
+    background: $blue-color;
+    text-align: center;
+    line-height: 40px;
+    border-radius: 5px;
+    transition-duration: $transition-duration;
+    border: 1px solid $blue-color;
+
+    &:hover {
+      background: $color-white;
+      color: $blue-color;
+    }
+  }
+}
+
+.catalog {
+  display: grid;
+  gap: $catalog-gap-row $catalog-gap-column;
+  padding-block: $catalog-padding-vertical;
+  padding-inline: $catalog-padding-horizontal;
+  justify-content: center;
+  grid-template-columns: $card-width;
+
+  @media (min-width: $breakpoint-2-columns) {
+    grid-template-columns: repeat(2, $card-width);
+  }
+
+  @media (min-width: $breakpoint-3-columns) {
+    grid-template-columns: repeat(3, $card-width);
+  }
+
+  @media (min-width: $breakpoint-4-columns) {
+    grid-template-columns: repeat(4, $card-width);
+  }
+}
