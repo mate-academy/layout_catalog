@@ -1,0 +1,21 @@
+@use 'variables' as *;
+
+.catalog {
+  display: grid;
+  grid-template-columns: $card-width;
+  gap: $catalog-gap;
+  justify-content: center;
+  padding: $catalog-padding;
+
+  @media (min-width: $tablet-small-min-width) {
+    grid-template-columns: repeat(2, $card-width);
+  }
+
+  @media (min-width: $tablet-min-width) {
+    grid-template-columns: repeat(3, $card-width);
+  }
+
+  @media (min-width: $desktop-min-width) {
+    grid-template-columns: repeat(4, $card-width);
+  }
+}
