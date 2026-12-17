@@ -1,3 +1,52 @@
+@use 'blocks/variables' as *;
+@use 'blocks/stars';
+@use 'blocks/header';
+@use 'blocks/card';
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: $font-main;
+  font-size: 12px;
+  color: $color-text;
+}
+
 body {
+  min-width: 320px;
   margin: 0;
+  font-family: $font-main;
+}
+
+p {
+  margin: 0;
+  padding: 0;
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(1, 200px);
+  gap: 46px 48px;
+  justify-content: center;
+
+  padding: 50px 40px;
+}
+
+@media (min-width: 488px) {
+  .catalog {
+    grid-template-columns: repeat(2, 200px);
+  }
+}
+
+@media (min-width: 768px) {
+  .catalog {
+    grid-template-columns: repeat(3, 200px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .catalog {
+    grid-template-columns: repeat(4, 200px);
+  }
 }

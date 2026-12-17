@@ -1,0 +1,25 @@
+@use './variables' as *;
+
+.stars {
+  display: flex;
+  align-items: center;
+  margin: 0;
+
+  &__star {
+    width: 16px;
+    height: 16px;
+    margin: 0 4px 0 0;
+
+    background-image: url(../images/star.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  &--1 &__star:nth-child(-n + 1),
+  &--2 &__star:nth-child(-n + 2),
+  &--3 &__star:nth-child(-n + 3),
+  &--4 &__star:nth-child(-n + 4),
+  &--5 &__star:nth-child(-n + 5) {
+    background-image: url(../images/star-active.svg);
+  }
+}
