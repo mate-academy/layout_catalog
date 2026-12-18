@@ -1,0 +1,113 @@
+@use '../variables' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+
+  width: $card-width;
+  padding: 32px 16px 16px;
+  border: 1px solid $border-color;
+  border-radius: 5px;
+
+  color: $primary-color;
+
+  background-color: $white;
+
+  transition: transform $transition-duration;
+
+  &:hover {
+    z-index: 1;
+    transform: scale(1.2);
+  }
+
+  &__image {
+    display: block;
+    align-self: center;
+
+    width: 160px;
+    height: 134px;
+    margin-bottom: 40px;
+
+    object-fit: contain;
+  }
+
+  &__title {
+    margin-bottom: 4px;
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+
+    transition: color $transition-duration;
+  }
+
+  &:hover &__title {
+    color: $hover-title-color;
+  }
+
+  &__code {
+    margin-bottom: 16px;
+    font-size: 10px;
+    line-height: 14px;
+    color: $secondary-color;
+  }
+  &__rating {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  &__reviews {
+    font-size: 10px;
+    line-height: 14px;
+  }
+
+  &__price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: auto;
+    margin-bottom: 16px;
+  }
+
+  &__price-label {
+    font-size: 12px;
+    line-height: 18px;
+    color: $secondary-color;
+  }
+
+  &__price-value {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 18px;
+  }
+
+  &__buy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 40px;
+    border: 1px solid $accent-color;
+    border-radius: 5px;
+
+    font-size: 14px;
+    font-weight: 700;
+    color: $white;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    background-color: $accent-color;
+
+    transition:
+      background-color $transition-duration,
+      color $transition-duration;
+
+    &:hover {
+      color: $accent-color;
+      background-color: $white;
+    }
+  }
+}
