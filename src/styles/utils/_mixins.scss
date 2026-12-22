@@ -1,0 +1,15 @@
+@use 'variables' as *;
+
+@mixin hover($property, $value) {
+  transition: #{$property} $transition-duration;
+
+  &:hover {
+    #{$property}: $value;
+  }
+}
+
+@mixin on-min-width($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
