@@ -1,0 +1,20 @@
+@use '../utils/variables' as *;
+
+.stars {
+  display: flex;
+  gap: 4px;
+
+  &__star {
+    width: $star-size;
+    height: $star-size;
+    background-image: url('/src/images/star.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  @for $rating from 1 through 5 {
+    &--#{$rating} &__star:nth-child(-n + #{$rating}) {
+      background-image: url('/src/images/star-active.svg');
+    }
+  }
+}

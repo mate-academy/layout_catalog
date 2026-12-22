@@ -1,0 +1,24 @@
+@use '../utils/variables' as *;
+@use '../utils/mixins' as *;
+
+.catalog {
+  --columns: 1;
+
+  display: grid;
+  grid-template-columns: repeat(var(--columns), $card-width);
+  gap: 46px 48px;
+  justify-content: center;
+  padding: 50px 40px;
+
+  @include on-min-width($tablet-small) {
+    --columns: 2;
+  }
+
+  @include on-min-width($tablet) {
+    --columns: 3;
+  }
+
+  @include on-min-width($desktop) {
+    --columns: 4;
+  }
+}
