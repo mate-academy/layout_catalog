@@ -1,0 +1,102 @@
+@use 'variables' as *;
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: $card-width;
+  padding: 32px $card-padding-x $card-padding-bottom;
+  border: 1px solid $color-border;
+  border-radius: $card-radius;
+  background-color: $color-bg;
+  transition: transform $duration;
+
+  &__image {
+    display: block;
+    width: $card-image-width;
+    height: $card-image-height;
+    margin: 0 auto $card-image-margin-bottom;
+  }
+
+  &__title {
+    margin: 0 0 4px;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    line-height: $line-height-lg;
+    color: $color-title;
+    transition: color $duration;
+  }
+
+  &__code {
+    margin: 0 0 $card-code-margin-bottom;
+    font-size: $font-size-xs;
+    line-height: $line-height-sm;
+    color: $color-text;
+  }
+
+  &__rating {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $card-rating-margin-bottom;
+  }
+
+  &__reviews {
+    margin: 0;
+    font-size: $font-size-xs;
+    line-height: $line-height-sm;
+    color: $color-title;
+  }
+
+  &__price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $card-price-margin-bottom;
+  }
+
+  &__price-label {
+    font-size: $font-size-sm;
+    line-height: $line-height-lg;
+    color: $color-text;
+  }
+
+  &__price-value {
+    font-size: $font-size-lg;
+    line-height: $line-height-lg;
+    font-weight: 700;
+    color: $color-title;
+  }
+
+  &__buy {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: $buy-button-height;
+    border: 1px solid $color-accent;
+    border-radius: $card-radius;
+    background-color: $color-accent;
+    font-size: $font-size-md;
+    line-height: $line-height-md;
+    font-weight: 700;
+    color: $color-white;
+    text-decoration: none;
+    transition:
+      background-color $duration,
+      color $duration;
+
+    &:hover {
+      background-color: $color-white;
+      color: $color-accent;
+    }
+  }
+
+  &:hover {
+    z-index: 1;
+    transform: scale($card-scale);
+  }
+
+  &:hover &__title {
+    color: $color-title-hover;
+  }
+}
