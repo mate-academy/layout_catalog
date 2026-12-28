@@ -1,3 +1,37 @@
+@import "variables";
+
+@mixin on-tablet {
+  @media (min-width: 768px) {
+    @content;
+  }
+}
+
+@mixin on-desktop {
+  @media (min-width: 1024px) {
+    @content;
+  }
+}
+
+@import "blocks/header";
+@import "blocks/card";
+
 body {
   margin: 0;
+  background-color: $color-background;
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(1, 200px);
+  gap: 20px;
+  justify-content: center;
+  padding: 40px 20px;
+
+  @include on-tablet {
+    grid-template-columns: repeat(2, 200px);
+  }
+
+  @include on-desktop {
+    grid-template-columns: repeat(4, 200px);
+  }
 }

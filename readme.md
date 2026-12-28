@@ -32,9 +32,9 @@ This is possible because [we use the Parcel library](https://en.parceljs.org/scs
 
 ## Checklist
 
-❗️ Replace `<your_account>` with your GitHub username and copy the links to the `Pull Request` description:
-- [DEMO LINK](https://<your_account>.github.io/layout_catalog/)
-- [TEST REPORT LINK](https://<your_account>.github.io/layout_catalog/report/html_report/)
+❗️ Replace `dana-om` with your GitHub username and copy the links to the `Pull Request` description:
+- [DEMO LINK](https://dana-om.github.io/layout_catalog/)
+- [TEST REPORT LINK](https://dana-om.github.io/layout_catalog/report/html_report/)
 
 ❗️ Copy this `Checklist` to the `Pull Request` description after links, and put `- [x]` before each point after you checked it.
 
@@ -44,3 +44,4 @@ This is possible because [we use the Parcel library](https://en.parceljs.org/scs
 - [ ] Cards are shown in 1, 2, 3, or 4 columns based on screen resolution
 - [ ] All changes on `:hover` are smooth
 - [ ] Code follows all the [Code Style Rules ❗️](https://mate-academy.github.io/layout_task-guideline/html-css-code-style-rules)
+<!-- demo links updated -->
