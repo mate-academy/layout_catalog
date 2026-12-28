@@ -7,7 +7,7 @@
 
   padding: 0 50px;
 
-  background-color: #fff;
+  background-color: $main-color;
 
   &__logo {
     width: 40px;
@@ -44,16 +44,23 @@
 
     height: 60px;
 
+    font-weight: 500;
     line-height: 60px;
-    color: #000;
+    color: $card-title-color;
     text-decoration: none;
+
+    transition: color $transition-duration;
 
     &:hover {
       color: $text-color;
     }
   }
+}
 
-  .is-active::after {
+.is-active {
+  color: $text-color;
+
+  &::after {
     content: '';
 
     position: absolute;
@@ -64,9 +71,5 @@
     border-radius: 8px;
 
     background-color: $text-color;
-  }
-
-  .is-active {
-    color: $text-color;
   }
 }
