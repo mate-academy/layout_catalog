@@ -1,3 +1,33 @@
+@use 'blocks/variables' as *;
+@use 'blocks/stars';
+@use 'blocks/header';
+@use 'blocks/card';
+
 body {
   margin: 0;
+  padding: 0;
+  font-family: Roboto, sans-serif;
+}
+
+.cards-container {
+  --column-count: 1;
+
+  display: grid;
+  grid-template-columns: repeat(var(--column-count), $card-width);
+  gap: $vertical-gap $horizontal-gap;
+  justify-content: center;
+
+  padding: $vertical-padding $horizontal-padding;
+
+  @media (min-width: 488px) {
+    --column-count: 2;
+  }
+
+  @media (min-width: 768px) {
+    --column-count: 3;
+  }
+
+  @media (min-width: 1024px) {
+    --column-count: 4;
+  }
 }
