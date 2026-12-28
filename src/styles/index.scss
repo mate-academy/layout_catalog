@@ -1,3 +1,226 @@
+@import './variables';
+
 body {
   margin: 0;
+  font-family: Roboto, sans-serif;
+  color: $main-color;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 $space-lg;
+}
+
+.logo {
+  display: block;
+  width: 40px;
+  height: 40px;
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.nav__menu + .nav__menu {
+  margin-left: 20px;
+}
+
+.nav__link {
+  position: relative;
+
+  display: block;
+
+  padding: 23px 0;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 14px;
+  color: $main-color;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  transition: color $transition;
+
+  &:hover,
+  &.is-active {
+    color: $accent-color;
+  }
+
+  &.is-active::after {
+    content: '';
+
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 4px;
+    border-radius: 8px;
+
+    background-color: $accent-color;
+  }
+}
+
+.catalog {
+  display: grid;
+  gap: 46px 48px;
+  justify-content: center;
+  padding: $space-lg 40px;
+
+  @media (min-width: 488px) {
+    grid-template-columns: repeat(2, $card-width);
+  }
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, $card-width);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(4, $card-width);
+  }
+}
+
+.card {
+  box-sizing: border-box;
+  width: $card-width;
+  padding: 32px 16px 16px;
+  border: 1px solid $border-color;
+  border-radius: 5px;
+
+  background-color: $white-color;
+
+  transition: transform $transition;
+
+  &:hover {
+    transform: scale(1.2);
+  }
+
+  &__image {
+    display: block;
+    width: 160px;
+    height: 134px;
+    margin: 0 auto 40px;
+  }
+
+  &__title {
+    margin: 0 0 4px;
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    color: $main-color;
+
+    transition: color $transition;
+  }
+
+  &:hover &__title {
+    color: $hover-title-color;
+  }
+
+  &__code {
+    margin: 0 0 16px;
+    font-size: 10px;
+    line-height: 14px;
+    color: $secondary-color;
+  }
+
+  &__rating {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  &__reviews {
+    margin: 0;
+    font-size: 10px;
+    line-height: 14px;
+    color: $main-color;
+  }
+
+  &__price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  &__price-label {
+    font-size: 12px;
+    line-height: 18px;
+    color: $secondary-color;
+  }
+
+  &__price-value {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 18px;
+    color: $main-color;
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    width: 100%;
+    height: 40px;
+    border: 1px solid $accent-color;
+    border-radius: 5px;
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 16px;
+    color: $white-color;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    background-color: $accent-color;
+
+    transition:
+      background-color $transition,
+      color $transition;
+
+    &:hover {
+      color: $accent-color;
+      background-color: $white-color;
+    }
+  }
+}
+
+.stars {
+  display: flex;
+
+  &__star {
+    width: 16px;
+    height: 16px;
+    margin-right: 4px;
+    background: url('../images/star.svg') center no-repeat;
+
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+}
+
+@for $i from 1 through 5 {
+  .stars--#{$i} .stars__star:nth-child(-n + #{$i}) {
+    background-image: url('../images/star-active.svg');
+  }
 }
