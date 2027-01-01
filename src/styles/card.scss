@@ -4,26 +4,26 @@
   box-sizing: border-box;
   width: $card-width;
   padding: $card-padding * 2 $card-padding $card-padding;
-  border: 1px solid $color-border;
+  border: $border-width solid $color-border;
   border-radius: $border-radius;
   background-color: $color-white;
   transition: transform $transition-duration;
 
   &:hover {
-    transform: scale(1.2);
+    transform: scale($card-hover-scale);
   }
 
   &__image {
     display: block;
-    width: 160px;
-    height: 134px;
-    margin: 0 auto 40px;
+    width: $image-width;
+    height: $image-height;
+    margin: 0 auto $image-margin-bottom;
   }
 
   &__title {
-    margin: 0 0 4px;
+    margin: 0 0 $title-margin-bottom;
     font-size: $font-size-main;
-    font-weight: 500;
+    font-weight: $font-weight-medium;
     line-height: $line-height-main;
     color: $color-main;
     transition: color $transition-duration;
@@ -44,7 +44,7 @@
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    margin-bottom: 24px;
+    margin-bottom: $rating-margin-bottom;
   }
 
   &__reviews {
@@ -70,8 +70,8 @@
 
   &__price-value {
     margin: 0;
-    font-size: 16px;
-    font-weight: 700;
+    font-size: $font-size-price;
+    font-weight: $font-weight-bold;
     line-height: $line-height-main;
     color: $color-main;
   }
@@ -79,12 +79,12 @@
   &__button {
     display: block;
     box-sizing: border-box;
-    height: 40px;
-    border: 1px solid $color-accent;
+    height: $button-height;
+    border: $border-width solid $color-accent;
     border-radius: $border-radius;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 38px;
+    font-size: $font-size-button;
+    font-weight: $font-weight-bold;
+    line-height: $button-height - $border-width * 2;
     color: $color-white;
     text-align: center;
     text-transform: uppercase;
