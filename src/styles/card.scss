@@ -1,0 +1,102 @@
+@use 'variables' as *;
+
+.card {
+  box-sizing: border-box;
+  width: $card-width;
+  padding: $card-padding * 2 $card-padding $card-padding;
+  border: $border-width solid $color-border;
+  border-radius: $border-radius;
+  background-color: $color-white;
+  transition: transform $transition-duration;
+
+  &:hover {
+    transform: scale($card-hover-scale);
+  }
+
+  &__image {
+    display: block;
+    width: $image-width;
+    height: $image-height;
+    margin: 0 auto $image-margin-bottom;
+  }
+
+  &__title {
+    margin: 0 0 $title-margin-bottom;
+    font-size: $font-size-main;
+    font-weight: $font-weight-medium;
+    line-height: $line-height-main;
+    color: $color-main;
+    transition: color $transition-duration;
+  }
+
+  &:hover &__title {
+    color: $color-title-hover;
+  }
+
+  &__code {
+    margin: 0 0 $card-padding;
+    font-size: $font-size-small;
+    line-height: $line-height-small;
+    color: $color-secondary;
+  }
+
+  &__rating {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: $rating-margin-bottom;
+  }
+
+  &__reviews {
+    margin: 0;
+    font-size: $font-size-small;
+    line-height: $line-height-small;
+    color: $color-main;
+  }
+
+  &__price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $card-padding;
+  }
+
+  &__price-label {
+    margin: 0;
+    font-size: $font-size-main;
+    line-height: $line-height-main;
+    color: $color-secondary;
+  }
+
+  &__price-value {
+    margin: 0;
+    font-size: $font-size-price;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-main;
+    color: $color-main;
+  }
+
+  &__button {
+    display: block;
+    box-sizing: border-box;
+    height: $button-height;
+    border: $border-width solid $color-accent;
+    border-radius: $border-radius;
+    font-size: $font-size-button;
+    font-weight: $font-weight-bold;
+    line-height: $button-height - $border-width * 2;
+    color: $color-white;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+    background-color: $color-accent;
+    transition:
+      color $transition-duration,
+      background-color $transition-duration;
+
+    &:hover {
+      color: $color-accent;
+      background-color: $color-white;
+    }
+  }
+}

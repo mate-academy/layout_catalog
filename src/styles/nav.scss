@@ -1,0 +1,45 @@
+@use 'variables' as *;
+
+.nav {
+  &__list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item:not(:last-child) {
+    margin-right: $nav-gap;
+  }
+
+  &__link {
+    display: block;
+    font-size: $font-size-main;
+    font-weight: $font-weight-medium;
+    line-height: $nav-height;
+    color: $color-main;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color $transition-duration;
+
+    &:hover {
+      color: $color-accent;
+    }
+
+    &.is-active {
+      position: relative;
+      color: $color-accent;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: $nav-line-height;
+        border-radius: $nav-line-radius;
+        background-color: $color-accent;
+      }
+    }
+  }
+}
