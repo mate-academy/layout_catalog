@@ -1,0 +1,14 @@
+.catalog {
+  display: grid;
+  grid-template-columns: $card-width;
+  gap: 46px 48px;
+  justify-content: center;
+
+  padding: 50px 40px;
+
+  @each $width, $count in $columns {
+    @media (min-width: $width) {
+      grid-template-columns: repeat($count, $card-width);
+    }
+  }
+}
